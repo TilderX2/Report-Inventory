@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Inventory PRO+</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📦 Dashboard Inventory Control — PRO+</h1>
+  </header>
+
+  <main>
+    <!-- Ringkasan -->
+    <section id="summary">
+      <div class="card"><h3>Total Barang Masuk</h3><p id="totalIn">0</p></div>
+      <div class="card"><h3>Total Barang Keluar</h3><p id="totalOut">0</p></div>
+      <div class="card"><h3>Stok Akhir</h3><p id="stokAkhir">0</p></div>
+      <div class="card"><h3>Selisih</h3><p id="selisih">0</p></div>
+    </section>
+
+    <!-- Filter dan tombol -->
+    <section id="controls">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Cari nama barang...">
+        <select id="filterColumn">
+          <option value="All">Semua Kolom</option>
+          <option value="0">Tanggal</option>
+          <option value="1">Nama Barang</option>
+          <option value="2">Kode Barang</option>
+          <option value="5">Departemen</option>
+          <option value="6">Unit Bisnis</option>
+        </select>
+        <button onclick="applyFilter()">Filter</button>
+      </div>
+
+      <div class="button-bar">
+        <button onclick="loadData('REPORT BARANG MASUK')">Barang Masuk</button>
+        <button onclick="loadData('REPORT BARANG KELUAR')">Barang Keluar</button>
+      </div>
+    </section>
+
+    <!-- Grafik -->
+    <section id="chart-section">
+      <canvas id="stockChart"></canvas>
+    </section>
+
+    <!-- Form Input -->
+    <section id="input-section">
+      <h2>Tambah Data Barang</h2>
+      <form id="addForm">
+        <input type="date" id="tanggal" required>
+        <input type="text" id="nama" placeholder="Nama Barang" required>
+        <input type="text" id="kode" placeholder="Kode Barang" required>
+        <input type="number" id="qty" placeholder="Qty" required>
+        <input type="text" id="satuan" placeholder="Satuan" required>
+        <input type="text" id="departemen" placeholder="Departemen">
+        <input type="text" id="unit" placeholder="Unit Bisnis">
+        <select id="jenisTransaksi">
+          <option value="REPORT BARANG MASUK">Barang Masuk</option>
+          <option value="REPORT BARANG KELUAR">Barang Keluar</option>
+        </select>
+        <button type="submit">Tambah</button>
+      </form>
+    </section>
+
+    <!-- Tabel -->
+    <section id="table-container">
+      <table id="dataTable"></table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Roselline x Mikasa — Inventory PRO+</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
